@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Security Scan</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    color: #00ff00;
+    font-family: monospace;
+    padding: 20px;
+  }
+  .red {
+    color: red;
+    font-size: 32px;
+    text-align: center;
+    font-weight: bold;
+    margin: 10px 0;
+  }
+  .line { margin: 4px 0; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="red">⚠ SYSTEM SECURITY SCAN ⚠</div>
+
+<div id="terminal"></div>
+
+<div id="hacked" class="hidden">
+  <div class="red" style="margin-top:30px;">HACKED</div>
+  <div class="red" style="font-size:20px;">Access Granted</div>
+</div>
+
+<script>
+const victim = "Nirjona";   // 🔁 নাম বদলাও
+const device = "Redmi";    // 🔁 ডিভাইস নাম
+
+const lines = [
+  "Initializing scan...",
+  "Device Name : " + device,
+  "Victim : " + victim,
+  "--------------------------------",
+  "Scanning WhatsApp data...",
+  "Scanning Gallery...",
+  "Scanning Contacts...",
+  "Scanning Bkash Account...",
+  "Status : FOUND ✓",
+  "Scanning Nagad Account...",
+  "Status : FOUND ✓",
+  "--------------------------------",
+  "Deep scan running...",
+  "Analyzing security layers...",
+  "Bypassing firewall..."
+];
+
+let i = 0;
+const terminal = document.getElementById("terminal");
+
+function typeLine() {
+  if (i < lines.length) {
+    const div = document.createElement("div");
+    div.className = "line";
+    div.textContent = lines[i];
+    terminal.appendChild(div);
+    i++;
+    setTimeout(typeLine, 700);
+  } else {
+    document.getElementById("hacked").classList.remove("hidden");
+  }
+}
+
+typeLine();
+</script>
+
+<!-- ⚠ This is only a visual simulation / prank. No real hacking happens. -->
+
+</body>
+</html>
